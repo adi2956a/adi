@@ -3,167 +3,388 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>My Computer - Portfolio</title>
 <style>
-:root{--face:#d4d0c8;--hi:#fff;--sh:#808080;--dk:#404040;--navy:#0a246a;--blue:#1084d0}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;font:12px Tahoma,"MS Sans Serif",Arial,sans-serif;color:#000}
-#desk{position:fixed;inset:0 0 36px 0;background:
+:root{--face:#d4d0c8;--hi:#fff;--sh:#808080;--dk:#404040;--navy:#0a246a;--blue:#1084d0;--bg1:#3b5fe0;--bg2:#6f8ff0;--bar:calc(38px + env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font:13px Tahoma,"MS Sans Serif",Verdana,Arial,sans-serif;color:#000;overscroll-behavior:none}
+button,input,textarea,select{font-family:inherit}
+#desk{position:fixed;inset:0 0 var(--bar) 0;overflow:hidden;background:
 radial-gradient(ellipse 22% 9% at 40% 40%,#fff 40%,transparent 72%),
 radial-gradient(ellipse 25% 8% at 62% 70%,#fff 40%,transparent 72%),
 radial-gradient(ellipse 22% 10% at 90% 12%,#fff 40%,transparent 72%),
 radial-gradient(ellipse 14% 6% at 28% 88%,#fff 35%,transparent 70%),
-linear-gradient(#3b5fe0,#6f8ff0);image-rendering:pixelated}
-#icons{position:absolute;inset:8px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,86px);grid-auto-columns:88px;align-content:start;justify-content:start}
-.ic{background:none;border:0;color:#fff;text-shadow:1px 1px #000;font:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;cursor:pointer;width:84px;height:82px}
-.ic span{font-size:32px;line-height:1.1;filter:drop-shadow(1px 1px 0 #0006)}
-.ic:focus,.ic:active{outline:1px dotted #fff;background:#0a246a88}
+linear-gradient(var(--bg1),var(--bg2))}
+#icons{position:absolute;inset:8px;z-index:1;display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,94px);grid-auto-columns:94px;align-content:start;justify-content:start;overflow:auto}
+.ic{background:none;border:1px solid transparent;color:#fff;text-shadow:1px 1px 0 #000;font:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;cursor:pointer;width:90px;height:90px;overflow:hidden}
+.ic span{font-size:34px;line-height:1.1;filter:drop-shadow(1px 1px 0 #0006)}
+.ic em{font-style:normal;font-size:12px;line-height:1.18;max-height:2.4em;overflow:hidden;word-break:break-word;text-align:center}
+.ic:focus-visible,.ic:active{outline:1px dotted #fff;background:#0a246a99}
 .bevel,.btn,.win,#bar,#start{border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--sh),inset 1px 1px var(--face)}
-.win{position:absolute;background:var(--face);display:flex;flex-direction:column;min-width:240px;max-width:100vw;max-height:calc(100% - 4px)}
+.win{position:absolute;background:var(--face);display:flex;flex-direction:column;min-width:240px;max-width:100%;max-height:100%}
 .win.min{display:none}
-.tb{background:linear-gradient(90deg,var(--navy),var(--blue));color:#fff;font-weight:700;padding:3px;display:flex;align-items:center;gap:2px;cursor:move;touch-action:none;user-select:none}
-.tb span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-left:2px}
-.tb b{width:20px;height:18px;background:var(--face);color:#000;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);text-align:center;line-height:13px;cursor:pointer;font-size:11px}
-.body{flex:1;overflow:auto;padding:10px;margin:3px;background:#fff;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh)}
+.win.max{left:0!important;top:0!important;width:100%!important;height:100%!important}
+.tb{background:linear-gradient(90deg,#7a7a7a,#b4b4b4);color:#fff;font-weight:700;padding:3px;display:flex;align-items:center;gap:2px;cursor:move;touch-action:none;user-select:none;flex:none}
+.win.act .tb{background:linear-gradient(90deg,var(--navy),var(--blue))}
+.tb span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-left:3px}
+.tbb{width:22px;height:20px;padding:0;background:var(--face);color:#000;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);font:700 12px/1 Tahoma,Arial;cursor:pointer}
+.tbb:active{border-color:var(--dk) var(--hi) var(--hi) var(--dk)}
+.tbb.x{margin-left:3px}
+.body{flex:1;overflow:auto;padding:12px;margin:3px;background:#fff;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh);-webkit-overflow-scrolling:touch}
 .body.face{background:var(--face)}
-.btn{background:var(--face);font:inherit;padding:5px 10px;cursor:pointer;color:#000;text-decoration:none;display:inline-block;margin:2px}
+.body.adm{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.btn{background:var(--face);font:inherit;padding:6px 12px;min-height:30px;cursor:pointer;color:#000;text-decoration:none;display:inline-flex;align-items:center;gap:4px;margin:2px}
 .btn:active{border-color:var(--dk) var(--hi) var(--hi) var(--dk)}
-.btns{margin:8px 0}
-h2{margin:0 0 6px;font-size:16px}h3{margin:12px 0 4px;font-size:13px}
-.pre{white-space:pre-wrap;line-height:1.5}
+.btn:disabled{opacity:.55}
+.btn.pri{font-weight:700;outline:1px solid #000;outline-offset:-1px}
+.btns{margin:8px 0;display:flex;flex-wrap:wrap;align-items:center}
+h2{margin:0 0 6px;font-size:17px}h3{margin:14px 0 4px;font-size:13px}
+p{margin:6px 0}
+.pre{white-space:pre-wrap;line-height:1.5;word-break:break-word}
+.sunk{background:#fff;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh);padding:8px}
+.dh{display:flex;gap:10px;align-items:center}.dh .big{font-size:44px;line-height:1}.dh .d{margin:2px 0;color:#333}
 iframe{width:100%;aspect-ratio:16/9;border:2px solid var(--sh);margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,96px);gap:6px}
-.grid .ic{color:#000;text-shadow:none;width:92px;height:auto;min-height:82px}
-.grid .ic:focus{background:var(--navy);color:#fff}
-input,textarea,select{font:inherit;width:100%;padding:4px;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh);background:#fff;margin:2px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.grid p{grid-column:1/-1}
+.grid .ic{color:#000;text-shadow:none;width:auto;height:auto;min-height:88px}
+.grid .ic:focus-visible,.grid .ic:active{background:var(--navy);color:#fff;outline:none}
+input,textarea,select{font-size:13px;width:100%;padding:5px;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh);background:#fff;margin:2px 0 6px;color:#000}
+input[type=checkbox]{width:auto;margin:0 8px 0 0;transform:scale(1.25)}
+input[type=color]{padding:1px;height:34px}
+input.emo{text-align:center;font-size:18px}
 textarea{min-height:64px;resize:vertical}
-label{display:block;font-weight:700}
-details{border:1px solid var(--sh);margin:6px 0;padding:4px;background:var(--face)}summary{cursor:pointer;font-weight:700}
-.err{color:#b00}.okc{color:#060}
-table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--sh);padding:3px;text-align:left;vertical-align:top}
-#bar{position:fixed;left:0;right:0;bottom:0;height:36px;background:var(--face);display:flex;align-items:center;gap:4px;padding:2px 4px;z-index:9000;padding-bottom:calc(2px + env(safe-area-inset-bottom,0px));height:calc(36px + env(safe-area-inset-bottom,0px))}
-#start{font-weight:700;background:var(--face);font:700 13px Tahoma,Arial;padding:3px 10px;cursor:pointer}
-#tasks{flex:1;display:flex;gap:4px;overflow:hidden}
-#tasks button{flex:0 1 140px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:inherit;background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);padding:4px 6px;cursor:pointer;text-align:left}
+label{display:block;font-weight:700;margin-top:4px}
+label.chk{display:flex;align-items:center;font-weight:400;margin:6px 0}
+details{border:1px solid var(--sh);margin:8px 0;padding:6px;background:var(--face)}
+summary{cursor:pointer;font-weight:700;padding:4px 0}
+details[open]>summary{border-bottom:1px solid var(--sh);margin-bottom:6px}
+.err{color:#b00}.okc{color:#060}.hint{color:#444;font-size:12px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--sh);padding:4px;text-align:left;vertical-align:top;font-size:12px}
+.tw{overflow-x:auto}
+.abar{flex:none;background:var(--face);padding:8px 10px 0;border-bottom:2px solid var(--sh)}
+.abar .btns{margin:0 0 6px}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;font:inherit;padding:8px 12px;background:#bdb9b0;border:2px solid;border-color:var(--hi) var(--dk) transparent var(--hi);cursor:pointer;margin-bottom:-2px}
+.tab.on{background:#fff;font-weight:700;border-bottom-color:#fff}
+.apane{flex:1;overflow:auto;padding:12px;background:var(--face);-webkit-overflow-scrolling:touch}
+.row{display:grid;grid-template-columns:84px 1fr;gap:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{border:1px solid var(--sh);padding:6px 8px;margin:8px 0;background:#e6e3dc}
+#bug{position:absolute;z-index:5;font-size:28px;cursor:pointer;transition:left 2.6s ease-in-out,top 2.6s ease-in-out,transform .6s;user-select:none;padding:10px;line-height:1}
+#bar{position:fixed;left:0;right:0;bottom:0;height:var(--bar);background:var(--face);display:flex;align-items:center;gap:4px;padding:2px 4px env(safe-area-inset-bottom,0px);z-index:9000}
+#start{font:700 13px Tahoma,Arial;padding:4px 12px;min-height:30px;cursor:pointer;background:var(--face);color:#000;white-space:nowrap}
+#tasks{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+#tasks button{flex:0 1 150px;min-width:70px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:inherit;background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);padding:4px 6px;cursor:pointer;text-align:left}
 #tasks button.on{border-color:var(--dk) var(--hi) var(--hi) var(--dk);background:#e8e6e0;font-weight:700}
-#clock{border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh);padding:5px 10px}
-#menu{position:fixed;left:2px;bottom:calc(38px + env(safe-area-inset-bottom,0px));background:var(--face);z-index:9001;display:none;width:200px}
-#menu.show{display:block}#menu button{display:block;width:100%;text-align:left;font:13px Tahoma,Arial;padding:9px 12px;background:none;border:0;cursor:pointer}
-#menu button:hover{background:var(--navy);color:#fff}
-#bug{position:fixed;font-size:26px;z-index:8000;cursor:pointer;transition:left 2.6s ease-in-out,top 2.6s ease-in-out,transform .6s;user-select:none;padding:8px;line-height:1}
+#clock{border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh);padding:5px 10px;min-width:70px;text-align:center;user-select:none}
+#menu{position:fixed;left:2px;bottom:var(--bar);background:var(--face);z-index:9001;display:none;width:220px;padding:2px}
+#menu.show{display:block}
+#menu button{display:block;width:100%;text-align:left;font:13px Tahoma,Arial;padding:10px 12px;background:none;border:0;cursor:pointer;color:#000}
+#menu button:hover,#menu button:active{background:var(--navy);color:#fff}
+#menu hr{border:0;border-top:1px solid var(--sh);border-bottom:1px solid var(--hi);margin:2px 0}
 @media(max-width:700px){
- body{font-size:14px}
- #icons{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto;gap:6px;overflow:auto;align-content:start}
- .ic{width:100%;height:96px}.ic span{font-size:40px}
- .win{inset:0 0 calc(36px + env(safe-area-inset-bottom,0px)) 0!important;width:auto!important;height:auto!important;max-height:none}
- .tb{cursor:default}.tb b:nth-child(3){display:none}
- #tasks button{flex:1 1 0}.btn{padding:9px 12px}
+ :root{--bar:calc(50px + env(safe-area-inset-bottom,0px))}
+ html,body{font-size:15px}
+ #icons{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto;gap:6px;align-content:start}
+ .ic{width:100%;height:104px}.ic span{font-size:42px}.ic em{font-size:13px}
+ .win,.win.max{left:0!important;top:0!important;right:0!important;bottom:0!important;width:auto!important;height:auto!important;max-height:none;max-width:none}
+ .win.dlg{bottom:auto!important;left:8px!important;right:8px!important;top:12px!important;max-height:calc(100% - 24px)}
+ .tb{cursor:default;padding:4px 5px;min-height:46px;gap:6px}
+ .tb span{font-size:16px}
+ .tbb{width:46px;height:38px;font-size:18px}
+ .tbb.x{width:56px;font-size:22px;background:#e9b6ae}
+ .tbb[data-a=max]{display:none}
+ .btn{padding:10px 14px;min-height:44px;font-size:15px}
+ input,textarea,select{font-size:16px;padding:8px}
+ input[type=checkbox]{transform:scale(1.5);margin-right:12px}
+ #start{min-height:40px;padding:6px 14px;font-size:15px}
+ #tasks button{min-height:40px;flex:0 0 auto;max-width:130px;font-size:14px}
+ #clock{padding:9px 8px;min-width:0}
+ #menu{width:min(280px,92vw)}#menu button{padding:14px 14px;font-size:16px}
+ .tab{padding:11px 14px;font-size:14px}
+ .row2{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(3,1fr)}
+ #bug{font-size:34px;padding:14px}
 }
 @media(prefers-reduced-motion:reduce){#bug{transition:none}}
 </style></head><body>
-<div id="desk"><div id="icons"></div></div>
-<div id="bug" title="">🪲</div>
+<div id="desk"><div id="icons"></div><div id="bug" title="">🪲</div></div>
 <div id="menu" class="bevel"></div>
 <div id="bar"><button id="start" class="btn">🪟 Start</button><div id="tasks"></div><div id="clock"></div></div>
 <script>
+"use strict";
 // ===== SET THIS: your Google Apps Script web-app URL (ends with /exec) =====
 const API="";
 // ==========================================================================
-const SAMPLE={about:"Hi, I'm a developer. Open the folders to see my websites, repos and Android apps.",projects:[
-{icon:"📝",title:"Question Practice App",desc:"Topic-wise, mix and timed practice.",web:"https://example.github.io/practice",repo:"https://github.com/example/practice",apk:"",video:"",how:"1. Pick a topic or mix mode.\n2. Answer questions against the timer.\n3. Progress is saved in your browser and a Google Sheet."}]};
-let DATA=SAMPLE,token=null,z=10;const W={};
+const LS="mc_data_v2";
 const $=s=>document.querySelector(s);
 const e=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const u=x=>/^https?:\/\//i.test(x||"")?e(x):"#";
+const ls={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
+const ss={get(k){try{return sessionStorage.getItem(k)}catch(_){return null}},set(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(_){}}};
 const mobile=()=>innerWidth<=700;
-async function api(b){if(!API)return{ok:false,err:"API not set"};try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(b)});return await r.json()}catch(x){return{ok:false,err:"network"}}}
-async function load(){if(!API)return;try{const d=await (await fetch(API)).json();if(d&&d.projects)DATA=d}catch(x){}}
+// make any link usable: adds https:// when missing, blocks javascript:/data: links
+function fix(x){x=String(x==null?"":x).trim();if(!x)return"";if(/^(javascript|data|vbscript|file|blob):/i.test(x))return"";if(/^[a-z][a-z0-9+\-]*:/i.test(x))return x;if(x.startsWith("//"))return"https:"+x;return"https://"+x}
+const go=url=>{if(/^https?:/i.test(url))window.open(url,"_blank","noopener");else location.href=url};
+const col=(x,d)=>/^#[0-9a-f]{6}$/i.test(x||"")?x:d;
 
+const SAMPLE={about:"Hi, I'm a developer. Open the folders to see my websites, repos and Android apps.",projects:[
+{icon:"📝",title:"Question Practice App",desc:"Topic-wise, mix and timed practice.",web:"https://example.github.io/practice",repo:"https://github.com/example/practice",apk:"",video:"",how:"1. Pick a topic or mix mode.\n2. Answer questions against the timer.\n3. Progress is saved in your browser and a Google Sheet."}]};
+const SYS=[["about","💻","My Computer"],["docs","📁","My Documents"],["web","🌍","Internet"],["repo","🗂️","Repos"],["apk","💿","CD-ROM (APKs)"],["note","📓","Notepad"],["bin","🗑️","Recycle Bin"]];
+
+function norm(d){d=d&&typeof d==="object"?d:{};
+ d.about=String(d.about==null?"":d.about);
+ d.site=Object.assign({title:"My Computer",start:"Start",bg1:"#3b5fe0",bg2:"#6f8ff0",wall:"",welcome:1,bug:1},d.site||{});
+ d.sys=d.sys&&typeof d.sys==="object"?d.sys:{};
+ d.folders=Array.isArray(d.folders)?d.folders:[];
+ d.projects=Array.isArray(d.projects)?d.projects:[];
+ return d}
+function cached(){try{return JSON.parse(ls.get(LS)||"null")}catch(_){return null}}
+let DATA=norm(cached()||JSON.parse(JSON.stringify(SAMPLE))),token=ss.get("mc_tok"),z=10;const W={};
+const adm={dirty:false,tab:"items"};
+
+// ---------- server ----------
+async function api(b,tries=2){
+ if(!API)return{ok:false,err:"API URL is not set in index.html"};
+ let err="";
+ for(let i=0;i<tries;i++){
+  try{
+   const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b)});
+   const t=await r.text();let j=null;try{j=JSON.parse(t)}catch(_){}
+   if(j)return j;
+   err="Server sent a wrong reply. In Apps Script: Deploy > Manage deployments > New version, access = Anyone.";
+  }catch(x){err="Cannot reach server. Check internet, the API URL, and that the Apps Script is deployed (access: Anyone)."}
+  if(i<tries-1)await new Promise(r=>setTimeout(r,1000));
+ }
+ return{ok:false,err}}
+async function load(){if(!API)return;try{const d=await(await fetch(API)).json();if(d&&Array.isArray(d.projects)){DATA=norm(d);ls.set(LS,JSON.stringify(d));applySite();renderDesk()}}catch(_){}}
+function revert(){DATA=norm(cached()||JSON.parse(JSON.stringify(SAMPLE)));adm.dirty=false;applySite();renderDesk()}
+
+// ---------- windows ----------
 function openWin(id,title,html,o={}){
- if(W[id]){W[id].el.classList.remove("min");foc(id);return W[id].el.querySelector(".body")}
- const el=document.createElement("div"),n=Object.keys(W).length%8;
- el.className="win";el.style.cssText=`left:${Math.min(90+n*28,Math.max(0,innerWidth-(o.w||480)))}px;top:${30+n*28}px;width:${o.w||480}px;height:${o.h||380}px`;
- el.innerHTML=`<div class="tb"><span>${e(title)}</span><b data-a="min">_</b><b data-a="max">□</b><b data-a="x">✕</b></div><div class="body ${o.face?"face":""}">${html}</div>`;
- $("#desk").appendChild(el);
+ if(W[id]){const w=W[id],b=w.el.querySelector(".body");w.el.classList.remove("min");if(html)b.innerHTML=html;foc(id);return b}
+ const dk=$("#desk"),dw=dk.clientWidth,dh=dk.clientHeight,n=Object.keys(W).length%8;
+ const w=Math.min(o.w||480,dw-8),h=o.h===0?0:Math.min(o.h||380,dh-8);
+ const el=document.createElement("div");
+ el.className="win"+(o.dlg?" dlg":"");
+ el.style.left=Math.max(0,Math.min(50+n*26,dw-w-4))+"px";
+ el.style.top=Math.max(0,Math.min(20+n*26,dh-(h||220)-4))+"px";
+ el.style.width=w+"px";if(h)el.style.height=h+"px";
+ el.innerHTML=`<div class="tb"><span>${e(title)}</span><button class="tbb" data-a="min" aria-label="Minimize">_</button><button class="tbb" data-a="max" aria-label="Maximize">□</button><button class="tbb x" data-a="x" aria-label="Close">✕</button></div><div class="body ${o.cls||""} ${o.face?"face":""}">${html||""}</div>`;
+ dk.appendChild(el);
  const bt=document.createElement("button");bt.textContent=title;$("#tasks").appendChild(bt);
  W[id]={el,bt,max:false};foc(id);
- bt.onclick=()=>{el.classList.contains("min")||bt.classList.contains("on")?(el.classList.toggle("min"),bt.classList.remove("on")):(el.classList.remove("min"),foc(id))};
- el.addEventListener("pointerdown",()=>foc(id));
- el.querySelector(".tb").addEventListener("click",ev=>{const a=ev.target.dataset.a;if(a==="x")closeWin(id);if(a==="min"){el.classList.add("min");bt.classList.remove("on")}if(a==="max"){const w=W[id];w.max=!w.max;el.style.cssText=w.max?"left:0;top:0;width:100%;height:100%":w.old;if(w.max)w.old=""}});
- const tb=el.querySelector(".tb");let sx,sy,ox,oy,dr=false;
- tb.addEventListener("pointerdown",ev=>{if(mobile()||ev.target.dataset.a||W[id].max)return;dr=true;sx=ev.clientX;sy=ev.clientY;ox=el.offsetLeft;oy=el.offsetTop;tb.setPointerCapture(ev.pointerId)});
- tb.addEventListener("pointermove",ev=>{if(dr){el.style.left=ox+ev.clientX-sx+"px";el.style.top=Math.max(0,oy+ev.clientY-sy)+"px"}});
- tb.addEventListener("pointerup",()=>dr=false);
+ bt.onclick=()=>{
+  if(el.classList.contains("min")){el.classList.remove("min");foc(id)}
+  else if(bt.classList.contains("on")){el.classList.add("min");bt.classList.remove("on");el.classList.remove("act")}
+  else foc(id)};
+ el.addEventListener("pointerdown",()=>{if(W[id])foc(id)});
+ const tb=el.querySelector(".tb");
+ tb.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const a=b.dataset.a;
+  if(a==="x")closeWin(id);
+  if(a==="min"){el.classList.add("min");bt.classList.remove("on");el.classList.remove("act")}
+  if(a==="max"){W[id].max=!W[id].max;el.classList.toggle("max",W[id].max)}});
+ tb.addEventListener("dblclick",ev=>{if(mobile()||ev.target.closest("button"))return;W[id].max=!W[id].max;el.classList.toggle("max",W[id].max)});
+ let sx,sy,ox,oy,dr=false;
+ tb.addEventListener("pointerdown",ev=>{if(mobile()||W[id].max||ev.target.closest("button"))return;dr=true;sx=ev.clientX;sy=ev.clientY;ox=el.offsetLeft;oy=el.offsetTop;tb.setPointerCapture(ev.pointerId)});
+ tb.addEventListener("pointermove",ev=>{if(!dr)return;const W2=dk.clientWidth,H2=dk.clientHeight;
+  el.style.left=Math.min(W2-60,Math.max(60-el.offsetWidth,ox+ev.clientX-sx))+"px";
+  el.style.top=Math.min(H2-30,Math.max(0,oy+ev.clientY-sy))+"px"});
+ tb.addEventListener("pointerup",()=>dr=false);tb.addEventListener("pointercancel",()=>dr=false);
  return el.querySelector(".body");
 }
-function foc(id){Object.values(W).forEach(w=>w.bt.classList.remove("on"));const w=W[id];w.el.style.zIndex=++z;w.bt.classList.add("on")}
-function closeWin(id){if(!W[id])return;W[id].el.remove();W[id].bt.remove();delete W[id]}
+function foc(id){Object.values(W).forEach(w=>{w.bt.classList.remove("on");w.el.classList.remove("act")});const w=W[id];w.el.style.zIndex=++z;w.el.classList.add("act");w.bt.classList.add("on");w.bt.scrollIntoView&&w.bt.scrollIntoView({block:"nearest",inline:"nearest"})}
+function closeWin(id,force){
+ if(!W[id])return;
+ if(id==="admin"&&adm.dirty&&!force){if(!confirm("Discard unsaved changes?"))return;revert()}
+ W[id].el.remove();W[id].bt.remove();delete W[id];
+}
 
+// ---------- content windows ----------
 const yt=x=>{const m=/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/.exec(x||"");return m?m[1]:""};
-function detail(i){const p=DATA.projects[i],v=yt(p.video);
- const b=openWin("p"+i,p.title,"",{w:520,h:480});
- b.innerHTML=`<h2>${e(p.icon||"📁")} ${e(p.title)}</h2><p>${e(p.desc)}</p><div class="btns">
- ${p.web?`<a class="btn" target="_blank" rel="noopener" href="${u(p.web)}">🌐 Open website</a>`:""}
- ${p.repo?`<a class="btn" target="_blank" rel="noopener" href="${u(p.repo)}">📂 View repo</a>`:""}
- ${p.apk?`<a class="btn" target="_blank" rel="noopener" href="${u(p.apk)}">📱 Download APK</a>`:""}</div>
+function parseLinks(t){const out=[];String(t||"").split("\n").forEach(l=>{l=l.trim();if(!l)return;
+ const i=l.indexOf("|");let lab="",u=l;
+ if(i>-1&&!l.slice(0,i).includes("://")){lab=l.slice(0,i).trim();u=l.slice(i+1)}
+ u=fix(u);if(u)out.push({lab:lab||u.replace(/^https?:\/\//,"").slice(0,32),url:u})});return out}
+const abtn=(l,x)=>fix(x)?`<a class="btn" target="_blank" rel="noopener" href="${e(fix(x))}">${l}</a>`:"";
+function detail(i){const p=DATA.projects[i];if(!p)return;const v=yt(p.video);
+ const b=openWin("p"+i,p.title||"Item","",{w:540,h:500});
+ const btns=abtn("🌐 Open website",p.web)+abtn("📂 View repo",p.repo)+abtn("📱 Download APK",p.apk)+parseLinks(p.links).map(x=>abtn("🔗 "+e(x.lab),x.url)).join("");
+ b.innerHTML=`<div class="dh"><span class="big">${e(p.icon||"📁")}</span><div><h2>${e(p.title)}</h2>${p.desc?`<p class="d">${e(p.desc)}</p>`:""}</div></div>
+ ${btns?`<div class="btns">${btns}</div>`:""}
  ${v?`<iframe src="https://www.youtube-nocookie.com/embed/${v}" allowfullscreen loading="lazy" title="Video"></iframe>`:""}
- ${p.how?`<h3>How it works</h3><div class="pre">${e(p.how)}</div>`:""}`}
-function folder(id,title,key,emoji){
- const items=DATA.projects.map((p,i)=>[p,i]).filter(([p])=>!key||p[key]);
- const b=openWin(id,title,"");
- b.innerHTML=items.length?`<div class="grid">${items.map(([p,i])=>`<button class="ic" data-i="${i}"><span>${e(p.icon||emoji)}</span>${e(p.title)}</button>`).join("")}</div>`:"Nothing here yet.";
- b.onclick=ev=>{const t=ev.target.closest("[data-i]");if(t)detail(+t.dataset.i)}}
-function about(){openWin("about","My Computer",`<h2>💻 About me</h2><div class="pre">${e(DATA.about)}</div>`,{w:420,h:260})}
-function visit(auto){
- const b=openWin("visit",auto?"Welcome!":"Notepad - Leave a message","",{w:360,h:300,face:1});
- b.innerHTML=`<label>Your name<input id="vn" maxlength="80"></label><label>Message<textarea id="vm" maxlength="500"></textarea></label>
- <button class="btn" id="vs">Send</button><button class="btn" id="vk">${auto?"Skip":"Close"}</button> <span id="vst"></span>`;
- $("#vk").onclick=()=>{localStorage.seen=1;closeWin("visit")};
- $("#vs").onclick=async()=>{const n=$("#vn").value.trim();if(!n){$("#vst").innerHTML='<span class="err">Enter your name</span>';return}
-  $("#vst").textContent="Sending...";const r=await api({a:"visit",name:n,msg:$("#vm").value});
-  if(r.ok){localStorage.seen=1;$("#vst").innerHTML='<span class="okc">Thanks!</span>';setTimeout(()=>closeWin("visit"),900)}else $("#vst").innerHTML='<span class="err">Could not send</span>'}}
+ ${p.how?`<h3>How it works</h3><div class="pre sunk">${e(p.how)}</div>`:""}`}
+// an item with a Quick link opens that link straight away, otherwise its details window
+function openItem(i){const p=DATA.projects[i];if(!p)return;const g=fix(p.go);if(g)go(g);else detail(i)}
+function folder(id,title,pred,emoji){
+ const items=DATA.projects.map((p,i)=>[p,i]).filter(([p])=>p.place!=="desk"&&pred(p));
+ const b=openWin(id,title,"",{w:520,h:420});
+ b.innerHTML=(items.length>6?`<input type="search" placeholder="🔎 Search…">`:"")+`<div class="grid"></div>`;
+ const g=b.querySelector(".grid"),q=b.querySelector("input");
+ const draw=()=>{const s=(q?q.value:"").toLowerCase();
+  const f=items.filter(([p])=>!s||((p.title||"")+" "+(p.desc||"")).toLowerCase().includes(s));
+  g.innerHTML=f.length?f.map(([p,i])=>`<button class="ic" data-i="${i}"><span>${e(p.icon||emoji)}</span><em>${e(p.title)}</em></button>`).join(""):"<p>Nothing here yet.</p>"};
+ draw();if(q)q.oninput=draw;
+ b.onclick=ev=>{const t=ev.target.closest("[data-i]");if(t)openItem(+t.dataset.i)}}
+function openFolder(i){const f=DATA.folders[i];if(f)folder("f_"+f.id,f.title||"Folder",p=>p.folder===f.id,f.icon||"📁")}
 
-const ICONS=[["💻","My Computer",about],["📁","My Documents",()=>folder("docs","My Documents","","📁")],["🌍","Internet",()=>folder("web","Internet - Websites","web","🌐")],
-["🗂️","Repos",()=>folder("repo","Repos","repo","📂")],["💿","CD-ROM (APKs)",()=>folder("apk","CD-ROM - Android apps","apk","📱")],["📓","Notepad",()=>visit(false)],["🗑️","Recycle Bin",()=>openWin("bin","Recycle Bin","Empty.",{w:260,h:140})]];
-$("#icons").innerHTML=ICONS.map((x,i)=>`<button class="ic" data-n="${i}"><span>${x[0]}</span>${x[1]}</button>`).join("");
-$("#icons").onclick=ev=>{const t=ev.target.closest("[data-n]");if(t)ICONS[t.dataset.n][2]()};
-$("#menu").innerHTML=`<button data-n="0">💻 About me</button><button data-n="1">📁 All projects</button><button data-n="5">📓 Leave a message</button><button id="sd">⏻ Close all windows</button>`;
-$("#menu").onclick=ev=>{const t=ev.target;if(t.dataset.n)ICONS[t.dataset.n][2]();if(t.id==="sd")Object.keys(W).forEach(closeWin);$("#menu").classList.remove("show")};
+function visit(auto){
+ const b=openWin("visit",auto?"Welcome!":"Notepad - Leave a message","",{w:380,h:0,face:1,dlg:1});
+ b.innerHTML=`${auto?"<p>👋 Welcome! Leave your name and a message if you like.</p>":""}<label>Your name<input class="vn" maxlength="80" autocomplete="name"></label><label>Message<textarea class="vm" maxlength="500"></textarea></label>
+ <div class="btns"><button class="btn pri vs">Send</button><button class="btn vk">${auto?"Skip":"Close"}</button> <span class="vst"></span></div>`;
+ const st=b.querySelector(".vst"),sd=b.querySelector(".vs");
+ b.querySelector(".vk").onclick=()=>{ls.set("seen","1");closeWin("visit")};
+ sd.onclick=async()=>{const n=b.querySelector(".vn").value.trim();if(!n){st.innerHTML='<span class="err">Enter your name</span>';return}
+  sd.disabled=true;st.textContent="Sending…";
+  const r=await api({a:"visit",name:n,msg:b.querySelector(".vm").value});sd.disabled=false;
+  if(r.ok){ls.set("seen","1");st.innerHTML='<span class="okc">Thanks!</span>';setTimeout(()=>closeWin("visit"),900)}else st.innerHTML='<span class="err">Could not send</span>'}}
+
+// ---------- desktop ----------
+const sysList=()=>SYS.map(([k,ic,t])=>{const o=DATA.sys[k]||{};return{k,icon:o.icon||ic,title:o.title||t,hide:!!o.hide}});
+const T=k=>sysList().find(s=>s.k===k).title;
+const RUN={
+ about:()=>openWin("about",T("about"),`<h2>💻 About me</h2><div class="pre">${e(DATA.about)}</div>`,{w:440,h:300}),
+ docs:()=>folder("docs",T("docs"),()=>1,"📁"),
+ web:()=>folder("web",T("web"),p=>p.web,"🌐"),
+ repo:()=>folder("repo",T("repo"),p=>p.repo,"📂"),
+ apk:()=>folder("apk",T("apk"),p=>p.apk,"📱"),
+ note:()=>visit(false),
+ bin:()=>openWin("bin",T("bin"),"<p>Empty.</p>",{w:280,h:0,dlg:1})};
+const icon=(t,k,i,l)=>`<button class="ic" data-t="${t}" data-k="${k}"><span>${e(i)}</span><em>${e(l)}</em></button>`;
+function renderDesk(){const h=[];
+ sysList().forEach(s=>{if(!s.hide)h.push(icon("s",s.k,s.icon,s.title))});
+ DATA.folders.forEach((f,i)=>{if(!f.hide)h.push(icon("f",i,f.icon||"📁",f.title||"Folder"))});
+ DATA.projects.forEach((p,i)=>{if(p.place==="desk"||p.place==="both")h.push(icon("i",i,p.icon||"📁",p.title))});
+ $("#icons").innerHTML=h.join("")}
+$("#icons").onclick=ev=>{const t=ev.target.closest(".ic");if(!t)return;const k=t.dataset.k;
+ if(t.dataset.t==="s")RUN[k]();else if(t.dataset.t==="f")openFolder(+k);else openItem(+k)};
+function applySite(){const s=DATA.site,r=document.documentElement.style,d=$("#desk").style;
+ r.setProperty("--bg1",col(s.bg1,"#3b5fe0"));r.setProperty("--bg2",col(s.bg2,"#6f8ff0"));
+ const w=fix(s.wall);
+ if(/^https?:/i.test(w)){d.backgroundImage=`url(${JSON.stringify(w)})`;d.backgroundSize="cover";d.backgroundPosition="center"}
+ else{d.backgroundImage="";d.backgroundSize="";d.backgroundPosition=""}
+ document.title=s.title||"My Computer";
+ $("#start").textContent="🪟 "+(s.start||"Start");
+ $("#bug").style.display=s.bug?"":"none"}
+
+$("#menu").innerHTML=`<button data-n="about">💻 About me</button><button data-n="docs">📁 All projects</button><button data-n="note">📓 Leave a message</button><hr><button data-n="closeall">⏻ Close all windows</button>`;
+$("#menu").onclick=ev=>{const t=ev.target.closest("button");if(!t)return;const n=t.dataset.n;
+ if(n==="closeall")Object.keys(W).forEach(k=>closeWin(k));else if(RUN[n])RUN[n]();
+ $("#menu").classList.remove("show")};
 $("#start").onclick=ev=>{ev.stopPropagation();$("#menu").classList.toggle("show")};
 document.addEventListener("click",()=>$("#menu").classList.remove("show"));
-const tick=()=>$("#clock").textContent=new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});tick();setInterval(tick,20000);
+document.addEventListener("keydown",ev=>{if(ev.key!=="Escape"||ev.target.matches("input,textarea,select"))return;
+ $("#menu").classList.remove("show");
+ const ids=Object.keys(W).filter(k=>!W[k].el.classList.contains("min")).sort((a,b)=>W[b].el.style.zIndex-W[a].el.style.zIndex);
+ if(ids[0])closeWin(ids[0])});
+window.addEventListener("beforeunload",ev=>{if(adm.dirty){ev.preventDefault();ev.returnValue=""}});
+const tick=()=>$("#clock").textContent=new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});tick();setInterval(tick,20000);
 
-// ----- the bug -----
+// ---------- the bug (tap it, or tap the clock 5 times, to log in) ----------
 const bug=$("#bug");
-function crawl(){const x=Math.random()*(innerWidth-50),y=Math.random()*(innerHeight-90),dx=x-bug.offsetLeft,dy=y-bug.offsetTop;
+function crawl(){if(document.hidden||bug.style.display==="none")return;
+ const d=$("#desk"),x=Math.random()*(d.clientWidth-60),y=Math.random()*(d.clientHeight-60),dx=x-bug.offsetLeft,dy=y-bug.offsetTop;
  bug.style.transform=`rotate(${Math.atan2(dy,dx)*180/Math.PI+90}deg)`;bug.style.left=x+"px";bug.style.top=y+"px"}
-bug.style.left="60%";bug.style.top="30%";setInterval(crawl,3000);setTimeout(crawl,300);
-bug.onclick=()=>{if(token)return admin();
- const b=openWin("login","Bug says...","",{w:300,h:190,face:1});
- b.innerHTML=`<label>Enter the word<input id="lw" type="password" autocomplete="off"></label><button class="btn" id="lg">OK</button> <span id="lm"></span>`;
- const go=async()=>{$("#lm").textContent="Checking...";const r=await api({a:"login",word:$("#lw").value});
-  if(r.ok){token=r.t;closeWin("login");admin()}else $("#lm").innerHTML='<span class="err">Wrong word</span>'};
- $("#lg").onclick=go;$("#lw").onkeydown=ev=>ev.key==="Enter"&&go();$("#lw").focus()};
+bug.style.left="60%";bug.style.top="30%";setInterval(crawl,3200);setTimeout(crawl,300);
+bug.onclick=()=>{token?admin():login()};
+let ct=0,cto;$("#clock").onclick=()=>{ct++;clearTimeout(cto);cto=setTimeout(()=>ct=0,2000);if(ct>=5){ct=0;bug.onclick()}};
 
-// ----- admin -----
-const F=[["icon","Emoji icon",0],["title","Title",0],["desc","Short description",1],["web","Website link",0],["repo","GitHub repo link",0],["apk","APK link (GitHub Releases asset)",0],["video","YouTube link",0],["how","How it works (detailed)",2]];
+function login(cb){
+ const b=openWin("login","🐞 Bug says…","",{w:330,h:0,face:1,dlg:1});
+ b.innerHTML=`<label>Enter the secret word<input class="lw" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"></label>
+ <label class="chk"><input type="checkbox" class="sw">Show word</label>
+ <div class="btns"><button class="btn pri lg">OK</button><button class="btn lc">Cancel</button></div><div class="lm"></div>`;
+ const inp=b.querySelector(".lw"),m=b.querySelector(".lm"),ok=b.querySelector(".lg");let busy=false;
+ const run=async()=>{if(busy)return;const w=inp.value.trim();if(!w){m.innerHTML='<span class="err">Type the word</span>';return}
+  busy=true;ok.disabled=true;m.textContent="Checking… (the first try can take a few seconds)";
+  const r=await api({a:"login",word:w});busy=false;ok.disabled=false;
+  if(r.ok){token=r.t;ss.set("mc_tok",token);closeWin("login");cb?cb():admin()}
+  else m.innerHTML=`<span class="err">${e(r.err==="locked"?"Too many wrong tries. Wait 10 minutes.":r.err||"Wrong word")}</span>`};
+ ok.onclick=run;inp.onkeydown=ev=>{if(ev.key==="Enter")run()};
+ b.querySelector(".lc").onclick=()=>closeWin("login");
+ b.querySelector(".sw").onchange=ev=>{inp.type=ev.target.checked?"text":"password"};
+ api({a:"ping"},1);                       // wakes the server up while you type
+ setTimeout(()=>inp.focus(),60)}
+
+// ---------- admin ----------
+const TABS=[["items","📦 Items"],["fol","📁 Folders"],["desk","🖥️ Desktop"],["gen","⚙️ General"],["vis","👀 Visitors"],["sec","🔐 Security"]];
+const fi=(s,i,k,l,v,o={})=>`<label>${l}${o.ta?`<textarea data-s="${s}" data-i="${i}" data-k="${k}" style="min-height:${o.ta}px"${o.ph?` placeholder="${e(o.ph)}"`:""}>${e(v)}</textarea>`:`<input data-s="${s}" data-i="${i}" data-k="${k}" value="${e(v)}"${o.ph?` placeholder="${e(o.ph)}"`:""}>`}</label>`;
+const opt=(v,l,cur)=>`<option value="${e(v)}"${(cur||"")===v?" selected":""}>${e(l)}</option>`;
+const chk=(s,k,f,on,l)=>`<label class="chk"><input type="checkbox" data-s="${s}" data-k="${k}"${f?` data-f="${f}"`:""}${on?" checked":""}>${l}</label>`;
+const mvbtn=(w,i)=>`<button class="btn" data-x="up" data-w="${w}" data-i="${i}">⬆ Up</button><button class="btn" data-x="down" data-w="${w}" data-i="${i}">⬇ Down</button>`;
+function itemCard(p,i){return `<details data-i="${i}"${p._o?" open":""}><summary>${e(p.icon||"📁")} ${e(p.title||"(untitled)")}${p.place?" 🖥️":""}</summary>
+ <div class="row"><label>Icon<input class="emo" data-s="it" data-i="${i}" data-k="icon" value="${e(p.icon)}"></label>${fi("it",i,"title","Title",p.title)}</div>
+ ${fi("it",i,"desc","Short description",p.desc,{ta:56})}
+ <div class="row2"><label>Where to show<select data-s="it" data-i="${i}" data-k="place">${opt("","In folders only",p.place)}${opt("both","Desktop + folders",p.place)}${opt("desk","Desktop only (outside folders)",p.place)}</select></label>
+ <label>Put inside my folder<select data-s="it" data-i="${i}" data-k="folder">${opt("","— none —",p.folder)}${DATA.folders.map(f=>opt(f.id,(f.icon||"📁")+" "+(f.title||"Folder"),p.folder)).join("")}</select></label></div>
+ ${fi("it",i,"go","Quick link – tapping the icon opens this directly (optional)",p.go,{ph:"https://…  or  tel:…  or  mailto:…"})}
+ ${fi("it",i,"web","Website link",p.web)}${fi("it",i,"repo","GitHub repo link",p.repo)}${fi("it",i,"apk","APK link (GitHub Releases asset)",p.apk)}${fi("it",i,"video","YouTube link",p.video)}
+ ${fi("it",i,"links","Extra links – one per line:  Label | https://link",p.links,{ta:72})}
+ ${fi("it",i,"how","How it works (detailed)",p.how,{ta:140})}
+ <div class="btns">${mvbtn("it",i)}<button class="btn" data-x="dup" data-i="${i}">⧉ Copy</button><button class="btn" data-x="del" data-w="it" data-i="${i}">🗑 Delete</button></div></details>`}
+function pane(){const t=adm.tab,S=DATA.site;
+ if(t==="items")return `<div class="btns"><button class="btn pri" data-x="new-it">➕ New item</button></div><p class="hint">To put an app or link on the desktop outside any folder, open an item and set “Where to show”.</p>${DATA.projects.map(itemCard).join("")||"<p>No items yet.</p>"}`;
+ if(t==="fol")return `<div class="btns"><button class="btn pri" data-x="new-fol">➕ New folder</button></div><p class="hint">Folders appear on the desktop. Put items inside them from the Items tab.</p>${DATA.folders.map((f,i)=>`<div class="card"><div class="row"><label>Icon<input class="emo" data-s="fol" data-i="${i}" data-k="icon" value="${e(f.icon)}"></label>${fi("fol",i,"title","Folder name",f.title)}</div>
+  <label class="chk"><input type="checkbox" data-s="fol" data-i="${i}" data-k="hide"${f.hide?" checked":""}>Hide from desktop</label><div class="btns">${mvbtn("fol",i)}<button class="btn" data-x="del" data-w="fol" data-i="${i}">🗑 Delete</button></div></div>`).join("")||"<p>No custom folders yet.</p>"}`;
+ if(t==="desk")return `<p class="hint">Rename, change the emoji, or hide the built-in desktop icons.</p>${sysList().map(s=>`<div class="card"><div class="row"><label>Icon<input class="emo" data-s="sys" data-k="${s.k}" data-f="icon" value="${e(s.icon)}"></label><label>Name<input data-s="sys" data-k="${s.k}" data-f="title" value="${e(s.title)}"></label></div>${chk("sys",s.k,"hide",s.hide,"Hide from desktop")}</div>`).join("")}`;
+ if(t==="gen")return `<label>About text<textarea data-s="about" style="min-height:130px">${e(DATA.about)}</textarea></label>
+  ${fi("site",0,"title","Browser tab title",S.title)}${fi("site",0,"start","Start button text",S.start)}
+  <div class="row2"><label>Wallpaper top color<input type="color" data-s="site" data-k="bg1" value="${col(S.bg1,"#3b5fe0")}"></label><label>Wallpaper bottom color<input type="color" data-s="site" data-k="bg2" value="${col(S.bg2,"#6f8ff0")}"></label></div>
+  ${fi("site",0,"wall","Wallpaper image link (optional, replaces colors)",S.wall,{ph:"https://…/photo.jpg"})}
+  ${chk("site","welcome","",S.welcome,"Show a welcome message to first-time visitors")}
+  ${chk("site","bug","",S.bug,"Show the crawling bug")}
+  <p class="hint">Even with the bug hidden you can log in by tapping the clock 5 times.</p>`;
+ if(t==="vis")return `<div class="btns"><button class="btn" data-x="vload">🔄 Refresh</button></div><div class="tw vbox">Loading…</div>`;
+ return `<label>New secret word<input class="nw" autocomplete="off" autocapitalize="none" placeholder="at least 3 characters"></label>
+  <div class="btns"><button class="btn pri" data-x="word">Change word</button><button class="btn" data-x="test">🔌 Test connection</button></div>
+  <p class="hint">The word is not case-sensitive. Change it right after your first login.</p>`}
+const msg=(t,c)=>{const m=W.admin&&W.admin.el.querySelector(".am");if(m)m.innerHTML=`<span class="${c||""}">${e(t)}</span>`};
+function dirty(){adm.dirty=true;const s=W.admin&&W.admin.el.querySelector("[data-x=save]");if(s)s.textContent="💾 Save •"}
+function expired(){token=null;ss.set("mc_tok",null);msg("Session expired – log in again","err");login(()=>msg("Logged in again – press Save","okc"))}
+async function save(){msg("Saving…");
+ const clean={about:DATA.about,site:DATA.site,sys:DATA.sys,folders:DATA.folders,projects:DATA.projects.map(({_o,...r})=>r)};
+ if(JSON.stringify(clean).length>800000)return msg("Too much data (limit about 800 KB)","err");
+ const r=await api({a:"save",t:token,data:clean});
+ if(r.ok){adm.dirty=false;ls.set(LS,JSON.stringify(clean));const s=W.admin&&W.admin.el.querySelector("[data-x=save]");if(s)s.textContent="💾 Save";msg("Saved ✔","okc")}
+ else if(r.err==="auth")expired();else msg("Save failed: "+(r.err||"error"),"err")}
+async function loadVis(b){const box=b.querySelector(".vbox");if(!box)return;box.textContent="Loading…";
+ const r=await api({a:"visitors",t:token});if(!box.isConnected)return;
+ if(r.ok)box.innerHTML=r.rows.length?`<table><tr><th>When</th><th>Name</th><th>Message</th></tr>${r.rows.map(x=>`<tr>${x.map(c=>`<td>${e(c)}</td>`).join("")}</tr>`).join("")}</table>`:"No messages yet.";
+ else if(r.err==="auth")expired();else box.innerHTML=`<span class="err">${e(r.err||"Failed")}</span>`}
+function onEdit(ev){const t=ev.target,s=t.dataset.s;if(!s)return;
+ const v=t.type==="checkbox"?(t.checked?1:""):t.value,k=t.dataset.k,i=+t.dataset.i;
+ if(s==="about")DATA.about=v;
+ else if(s==="site")DATA.site[k]=v;
+ else if(s==="sys")(DATA.sys[k]=DATA.sys[k]||{})[t.dataset.f]=v;
+ else if(s==="fol")DATA.folders[i][k]=v;
+ else if(s==="it")DATA.projects[i][k]=v;
+ dirty();applySite();renderDesk()}
 function admin(){
- const b=openWin("admin","Admin Panel",``,{w:600,h:520,face:1});
- const draw=()=>{b.innerHTML=`<div class="btns"><button class="btn" id="aa">➕ New project</button><button class="btn" id="as">💾 Save all</button><button class="btn" id="av">👀 Visitors</button><button class="btn" id="ao">🔒 Log out</button> <span id="am"></span></div>
- <label>About text<textarea data-g="about" style="min-height:90px">${e(DATA.about)}</textarea></label>
- <label>Change secret word<input id="nw" placeholder="new word"></label><button class="btn" id="aw">Change word</button>
- ${DATA.projects.map((p,i)=>`<details ${p._o?"open":""}><summary>${e(p.icon||"📁")} ${e(p.title||"(untitled)")}</summary>${F.map(([k,l,t])=>`<label>${l}${t?`<textarea data-i="${i}" data-k="${k}" style="min-height:${t==2?160:60}px">${e(p[k])}</textarea>`:`<input data-i="${i}" data-k="${k}" value="${e(p[k])}">`}</label>`).join("")}
- <button class="btn" data-up="${i}">⬆ Up</button><button class="btn" data-del="${i}">🗑 Delete</button></details>`).join("")}`};
+ const b=openWin("admin","Admin Panel","",{w:680,h:580,face:1,cls:"adm"});
+ const draw=()=>{
+  b.innerHTML=`<div class="abar"><div class="btns"><button class="btn pri" data-x="save">💾 Save${adm.dirty?" •":""}</button><button class="btn" data-x="out">🔒 Log out</button><span class="am"></span></div><div class="tabs">${TABS.map(([k,l])=>`<button class="tab${adm.tab===k?" on":""}" data-tab="${k}">${l}</button>`).join("")}</div></div><div class="apane">${pane()}</div>`;
+  if(adm.tab==="vis")loadVis(b)};
+ const bottom=()=>{const p=b.querySelector(".apane");p.scrollTop=p.scrollHeight};
  draw();
- const msg=(t,c)=>{const m=$("#am");if(m)m.innerHTML=`<span class="${c}">${e(t)}</span>`};
- b.oninput=ev=>{const t=ev.target;if(t.dataset.g)DATA[t.dataset.g]=t.value;else if(t.dataset.i)DATA.projects[t.dataset.i][t.dataset.k]=t.value};
- b.onclick=async ev=>{const t=ev.target,id=t.id;
-  if(id==="aa"){DATA.projects.push({icon:"📁",title:"New project",desc:"",web:"",repo:"",apk:"",video:"",how:"",_o:1});draw()}
-  if(t.dataset.del&&confirm("Delete this project?")){DATA.projects.splice(+t.dataset.del,1);draw()}
-  if(t.dataset.up){const i=+t.dataset.up;if(i>0){[DATA.projects[i-1],DATA.projects[i]]=[DATA.projects[i],DATA.projects[i-1]];draw()}}
-  if(id==="as"){msg("Saving...","");const clean={about:DATA.about,projects:DATA.projects.map(({_o,...r})=>r)};const r=await api({a:"save",t:token,data:clean});msg(r.ok?"Saved!":"Save failed ("+(r.err||"error")+")",r.ok?"okc":"err")}
-  if(id==="aw"){const w=$("#nw").value.trim();if(!w)return;const r=await api({a:"word",t:token,word:w});msg(r.ok?"Word changed":"Failed",r.ok?"okc":"err");$("#nw").value=""}
-  if(id==="av"){const r=await api({a:"visitors",t:token});if(!r.ok)return msg("Failed","err");
-   openWin("vis","Visitors","",{w:520,h:340}).innerHTML=`<table><tr><th>When</th><th>Name</th><th>Message</th></tr>${r.rows.map(x=>`<tr>${x.map(c=>`<td>${e(c)}</td>`).join("")}</tr>`).join("")}</table>`}
-  if(id==="ao"){token=null;closeWin("admin")}}}
+ b.oninput=b.onchange=onEdit;
+ if(!b._t){b._t=1;b.addEventListener("toggle",ev=>{const d=ev.target;if(d.tagName==="DETAILS"&&DATA.projects[+d.dataset.i])DATA.projects[+d.dataset.i]._o=d.open?1:0},true)}
+ b.onclick=async ev=>{
+  const t=ev.target.closest("[data-x],[data-tab]");if(!t)return;
+  if(t.dataset.tab){adm.tab=t.dataset.tab;draw();return}
+  const x=t.dataset.x,i=+t.dataset.i,L=t.dataset.w==="fol"?DATA.folders:DATA.projects;
+  if(x==="new-it"){DATA.projects.push({icon:"📁",title:"New item",desc:"",place:"",folder:"",go:"",web:"",repo:"",apk:"",video:"",links:"",how:"",_o:1});dirty();draw();bottom()}
+  else if(x==="new-fol"){DATA.folders.push({id:"f"+Date.now().toString(36),icon:"📁",title:"New folder",hide:""});dirty();draw();bottom()}
+  else if(x==="up"&&i>0){[L[i-1],L[i]]=[L[i],L[i-1]];dirty();renderDesk();draw()}
+  else if(x==="down"&&i<L.length-1){[L[i+1],L[i]]=[L[i],L[i+1]];dirty();renderDesk();draw()}
+  else if(x==="dup"){DATA.projects.splice(i+1,0,{...DATA.projects[i],title:(DATA.projects[i].title||"")+" copy",_o:1});dirty();renderDesk();draw()}
+  else if(x==="del"){if(!confirm("Delete this?"))return;const r=L.splice(i,1)[0];
+   if(t.dataset.w==="fol")DATA.projects.forEach(p=>{if(p.folder===r.id)p.folder=""});dirty();renderDesk();draw()}
+  else if(x==="save")save();
+  else if(x==="out"){if(adm.dirty&&!confirm("Discard unsaved changes and log out?"))return;if(adm.dirty)revert();token=null;ss.set("mc_tok",null);closeWin("admin",true)}
+  else if(x==="vload")loadVis(b);
+  else if(x==="test"){msg("Testing…");const r=await api({a:"ping"},1);msg(r.ok?"Server connected ✔":r.err,r.ok?"okc":"err")}
+  else if(x==="word"){const inp=b.querySelector(".nw"),w=inp.value.trim();if(w.length<3)return msg("At least 3 characters","err");
+   const r=await api({a:"word",t:token,word:w});
+   if(r.ok){msg("Secret word changed ✔","okc");inp.value=""}else if(r.err==="auth")expired();else msg(r.err||"Failed","err")}}}
 
-load().then(()=>{if(!localStorage.seen)setTimeout(()=>visit(true),700)});
+// ---------- start ----------
+applySite();renderDesk();
+Promise.race([load(),new Promise(r=>setTimeout(r,2500))]).then(()=>{if(DATA.site.welcome&&!ls.get("seen"))setTimeout(()=>visit(true),500)});
 </script></body></html>
