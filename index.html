@@ -779,6 +779,8 @@
       };
 
       const DEFAULT_SECRET_WORD = 'hawaizaada';
+      // Optional: Paste your Apps Script Web App URL here to keep it permanently connected on ALL devices & browsers
+      const DEFAULT_SHEET_URL = '';
 
       const ICON_SVGS = {
         explorer: `<svg viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="17" fill="#c0c0c0" stroke="#000" stroke-width="1.5"/><rect x="7" y="8" width="18" height="11" fill="#008080" stroke="#000" stroke-width="1"/><rect x="9" y="10" width="6" height="2" fill="#80ff80"/><rect x="9" y="13" width="12" height="2" fill="#fff"/><rect x="11" y="22" width="10" height="3" fill="#808080" stroke="#000" stroke-width="1"/><rect x="6" y="25" width="20" height="3" fill="#dfdfdf" stroke="#000" stroke-width="1"/></svg>`,
@@ -900,9 +902,12 @@
       ]);
 
       let config = loadJSON(STORAGE_KEYS.CONFIG, {
-        sheetWebAppUrl: '',
+        sheetWebAppUrl: DEFAULT_SHEET_URL,
         cachedSecretWord: DEFAULT_SECRET_WORD
       });
+      if (!config.sheetWebAppUrl && DEFAULT_SHEET_URL) {
+        config.sheetWebAppUrl = DEFAULT_SHEET_URL;
+      }
 
       let desktopIcons = loadJSON(STORAGE_KEYS.ICONS, DEFAULT_ICONS);
       if (!Array.isArray(desktopIcons) || desktopIcons.length === 0) {
@@ -1832,7 +1837,13 @@
             <!-- GOOGLE SHEET & BACKUP TAB -->
             <div id="tab-sheet" class="admin-panel-section" style="display:none;">
               <div class="win-inset p-3 bg-white space-y-2 text-[12px] mb-3">
-                <div class="font-bold text-[#000080]">🔐 Private Google Sheet Sync & Security</div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-bold text-[#000080]">🔐 Private Google Sheet Sync & Security</div>
+                  <span id="sheet-conn-badge" class="badge" style="background:#f3f4f6;color:#374151;">⚪ Checking...</span>
+                </div>
+                <p class="text-[11px] text-gray-600">
+                  Tip: To keep this link connected on <strong>every device & browser</strong>, also paste it into <code>DEFAULT_SHEET_URL</code> in <code>index.html</code>. Only Admin can edit it here.
+                </p>
                 <label class="block font-bold">Apps Script Web App URL (masked):
                   <input id="cfg-sheet-url" type="password" class="win-input" placeholder="https://script.google.com/macros/s/.../exec" value="${escapeHtml(config.sheetWebAppUrl)}" />
                 </label>
@@ -1841,7 +1852,7 @@
                 </label>
                 <div class="flex flex-wrap gap-2 pt-1">
                   <button type="button" class="win-btn win-btn-primary" id="btn-save-sheet">Save Security Config</button>
-                  <button type="button" class="win-btn" id="btn-test-sync">🔄 Test Sync Secret Word</button>
+                  <button type="button" class="win-btn" id="btn-test-sync">🔄 Check Connection & Sync</button>
                 </div>
                 <div id="sheet-sync-status" class="text-[11px] font-bold text-green-800"></div>
               </div>
@@ -2110,18 +2121,53 @@
           });
 
           // Sheet & Security tab
+          const badgeEl = el.querySelector('#sheet-conn-badge');
+          const statusEl = el.querySelector('#sheet-sync-status');
+
+          async function checkSheetConnection() {
+            if (!badgeEl) return;
+            if (!config.sheetWebAppUrl) {
+              badgeEl.textContent = '🔴 Not Connected';
+              badgeEl.style.background = '#fee2e2';
+              badgeEl.style.color = '#991b1b';
+              if (statusEl) statusEl.textContent = 'No Google Sheet URL set. Using local fallback secret word.';
+              return;
+            }
+            badgeEl.textContent = '🟡 Checking...';
+            badgeEl.style.background = '#fef9c3';
+            badgeEl.style.color = '#854d0e';
+            try {
+              const url = config.sheetWebAppUrl + (config.sheetWebAppUrl.includes('?') ? '&' : '?') + 'action=getSecret';
+              const res = await fetch(url);
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              const data = await res.json();
+              const word = (data.secret || data.word || '').toString().trim();
+              if (word) {
+                config.cachedSecretWord = word;
+                saveJSON(STORAGE_KEYS.CONFIG, config);
+                badgeEl.textContent = '🟢 Connected (Live)';
+                badgeEl.style.background = '#dcfce7';
+                badgeEl.style.color = '#14532d';
+                if (statusEl) statusEl.textContent = '✅ Connected! Active secret word synced from Config!B1.';
+                return;
+              }
+              throw new Error('Empty secret');
+            } catch (e) {
+              badgeEl.textContent = '🟠 Offline / Unreachable';
+              badgeEl.style.background = '#ffedd5';
+              badgeEl.style.color = '#9a3412';
+              if (statusEl) statusEl.textContent = 'Could not reach Sheet right now. Using cached/fallback word.';
+            }
+          }
+          checkSheetConnection();
+
           el.querySelector('#btn-save-sheet').addEventListener('click', () => {
             config.sheetWebAppUrl = el.querySelector('#cfg-sheet-url').value.trim();
             config.cachedSecretWord = el.querySelector('#cfg-secret-word').value.trim() || DEFAULT_SECRET_WORD;
             saveJSON(STORAGE_KEYS.CONFIG, config);
-            el.querySelector('#sheet-sync-status').textContent = '✅ Saved privately in browser storage.';
+            checkSheetConnection();
           });
-          el.querySelector('#btn-test-sync').addEventListener('click', async () => {
-            const status = el.querySelector('#sheet-sync-status');
-            status.textContent = 'Testing sync...';
-            const w = await fetchRemoteSecretWord();
-            status.textContent = 'Active secret word synced: "' + w + '"';
-          });
+          el.querySelector('#btn-test-sync').addEventListener('click', checkSheetConnection);
 
           // Export / Import / Reset
           el.querySelector('#btn-export-json').addEventListener('click', () => {
